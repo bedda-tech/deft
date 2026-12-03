@@ -76,8 +76,8 @@ function getExecutorch(): {
   if (!executorchInitialized) {
     // Model downloads need a resource fetcher before any executorch call.
     // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { ExpoResourceFetcher } = require('react-native-executorch-expo-resource-fetcher');
-    ex.initExecutorch({ resourceFetcher: ExpoResourceFetcher });
+    const { deftResourceFetcher } = require('./resourceFetcher');
+    ex.initExecutorch({ resourceFetcher: deftResourceFetcher });
     executorchInitialized = true;
   }
   return ex;
