@@ -11,9 +11,9 @@
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![build](https://img.shields.io/github/actions/workflow/status/bedda-tech/deft/ci.yml?branch=main)](https://github.com/bedda-tech/deft/actions)
 
-**On-device AI phone agent for Android.** Control your phone with natural language. No cloud, no tether -- everything runs locally.
+**On-device AI phone agent for Android.** Control your phone with natural language. Today the agent reasons with a cloud model (Claude through OpenRouter); fully on-device inference with Gemma 4 is still being proven and is not yet the verified path.
 
-Deft is the consumer app that combines three open-source React Native libraries into a single experience: speak a command, and a local LLM reads the screen, reasons about the task, and executes actions on your behalf.
+Deft is the consumer app that combines three open-source React Native libraries into a single experience: speak a command, and an LLM reads the screen, reasons about the task, and executes actions on your behalf.
 
 <p align="center">
   <img src="docs/demo.gif" alt="Deft agent opening Settings and turning on dark theme" width="280" />
@@ -32,20 +32,21 @@ Deft is the consumer app that combines three open-source React Native libraries 
 1. You speak or type a command in the chat UI
 2. If voice mode is on, Whisper STT (on-device) transcribes your speech
 3. `react-native-device-agent` reads the current screen via the Android accessibility tree
-4. Gemma 4 (running entirely on your phone) decides what action to take
+4. The LLM decides what action to take: a cloud model today, or on-device Gemma 4 once that path is proven
 5. The action is executed — tap, swipe, type, navigate, or anything else
 6. The agent observes the result and repeats until the task is complete
 7. Agent responses are read aloud via Kokoro TTS when voice mode is enabled
 
-All inference and phone control happens on-device. No data leaves your phone unless you explicitly enable cloud fallback in Settings.
+Phone control (reading the screen and performing actions) happens on-device through the Android AccessibilityService. Inference currently runs on a cloud model that you configure with your own API key in Settings; when that is the case, the screen text the agent reads is sent to that provider. On-device Gemma 4 inference is being proven on real devices and has not yet passed our launch checks.
 
 ## Features
 
 - **Chat interface** -- talk to your phone agent via text or voice
 - **Live screen overlay** -- see what the agent is doing in real-time
 - **Task history** -- review past agent sessions
-- **Model selection** -- choose between Gemma 4 E2B (faster) and E4B (smarter)
-- **Cloud fallback** -- optional cloud LLM for complex tasks
+- **Cloud model (works today)** -- Claude via OpenRouter, the path shown in the demo above; OpenAI and Anthropic are also supported as cloud providers
+- **On-device Gemma 4 (in progress)** -- E2B (faster) and E4B (smarter) run locally once proven on a device; not yet the default path
+- **Onboarding** -- guided setup for AccessibilityService permissions and model download
 - **Onboarding** -- guided setup for AccessibilityService permissions and model download
 
 ## Watchdog Mode
